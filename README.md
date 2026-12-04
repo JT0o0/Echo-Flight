@@ -4,6 +4,17 @@
 
 整個遊戲只有一個 HTML 檔，不需要安裝或建置，用瀏覽器打開就能玩。
 
+## 像素版（開發中）
+
+小組正在把這個遊戲重製成簡化的像素風版本，由組員分模組自己撰寫。
+
+- 程式碼：[`game/`](game/)，用 VS Code 的 Live Server 打開 `game/index.html`
+- 規格、分工、時程：[`docs/SPEC.md`](docs/SPEC.md)
+- 各人的任務卡：[`docs/tasks/`](docs/tasks/)
+- Git 新手流程：[`docs/GIT.md`](docs/GIT.md)
+
+以下的說明都是原版 `盲飛蝙蝠.html` 的內容，原版保留作為玩法參考。
+
 ## 快速開始
 
 1. 下載或 clone 這個 repo。
