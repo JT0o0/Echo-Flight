@@ -1,0 +1,52 @@
+/* ---------- 樣式（負責人：E）
+   目前是暫代版本，只保證畫面能正確顯示。字型、配色、版面都等 E 重新設計。 */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0b0a12;
+  color: #ece5d3;
+  font-family: monospace;
+  overflow: hidden;
+}
+
+/* 有設定 display 的元素，hidden 屬性會失效，這行讓 hidden 永遠有效 */
+[hidden] { display: none !important; }
+
+#app {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* 畫布本身只有 320×180，這裡把它放大到視窗大小，並保持 16:9 */
+#screen {
+  width: min(100vw, 100vh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  image-rendering: pixelated;  /* 放大時保持像素銳利，不要模糊 */
+}
+
+.hud {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(11, 10, 18, 0.7);
+  text-align: center;
+}
+
+.overlay h1,
+.overlay h2,
+.overlay p { margin: 0; }

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>盲飛 像素版</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="screen" aria-label="遊戲畫面"></canvas>
+
+    <!-- 以下介面都是暫代版本，由 E 重新設計 -->
+    <div id="hud" class="hud" hidden>
+      分數 <b id="hud-score">0</b>
+    </div>
+
+    <section id="screen-title" class="overlay">
+      <h1>盲飛</h1>
+      <p>↑ ↓ 移動　空白鍵發聲</p>
+      <p>按 Enter 開始</p>
+    </section>
+
+    <section id="screen-over" class="overlay" hidden>
+      <h2>墜落</h2>
+      <p>分數 <b id="over-score">0</b></p>
+      <p>按 Enter 再飛一次</p>
+    </section>
+  </div>
+
+  <!-- type="module" 才能用 import / export，所以要用 Live Server 開，不能直接雙擊檔案 -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
