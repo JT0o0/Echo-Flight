@@ -9,33 +9,33 @@
 
 ## 開工前
 
-- [ ] 把 M0 骨架 commit 並推到 GitHub
-- [ ] 在 GitHub repo 的 Settings → Collaborators 邀請四位組員
-- [ ] （建議）Settings → Branches 幫 `main` 加保護規則：必須透過 Pull Request 才能合併
-- [ ] 開工會議（約 1 小時）：帶大家裝好 VS Code、Live Server、GitHub Desktop，每個人都 clone 下來、用 Live Server 跑起來，建立自己的分支
-- [ ] 讀懂 `main.js` 的整體流程，你是唯一需要看懂所有模組怎麼接起來的人
+- [x] 把 M0 骨架 commit 並推到 GitHub
+- [x] 在 GitHub repo 的 Settings → Collaborators 邀請四位組員
+- [x] （建議）Settings → Branches 幫 `main` 加保護規則：必須透過 Pull Request 才能合併
+- [x] 開工會議（約 1 小時）：帶大家裝好 VS Code、Live Server、GitHub Desktop，每個人都 clone 下來、用 Live Server 跑起來，建立自己的分支
+- [x] 讀懂 `main.js` 的整體流程，你是唯一需要看懂所有模組怎麼接起來的人
 
 ## M1：看得見的洞穴（第 1～4 天）
 
-- [ ] `updateBat`：限制 `bat.y`，不要超出畫面上下緣（`CONFIG.bat.edgeMargin`）
-- [ ] `updateBat`：每一幀累加 `bat.flap`，給 D 做翅膀動畫
-- [ ] `batHitsWall`：蝙蝠的碰撞方框碰到任何岩石格就回傳 `true`
+- [x] `updateBat`：限制 `bat.y`，不要超出畫面上下緣（`CONFIG.bat.edgeMargin`）
+- [x] `updateBat`：每一幀累加 `bat.flap`，給 D 做翅膀動畫
+- [x] `batHitsWall`：蝙蝠的碰撞方框碰到任何岩石格就回傳 `true`
 
 **驗收**：除錯模式下，B 的隨機地形一碰到就會死；離牆還有一兩個像素時不會誤判。
 
 ## M2：盲飛（第 5～7 天）
 
-- [ ] `startGame`：開場送一記免費的聲波，讓玩家看得到前方（不扣聲能，也不算進「上次發聲時間」）
-- [ ] 合併 B、C、D、E 的 PR，確認關掉除錯模式後只靠聲波也能玩
+- [x] `startGame`：開場送一記免費的聲波，讓玩家看得到前方（不扣聲能，也不算進「上次發聲時間」）
+- [x] 合併 B、C、D、E 的 PR，確認關掉除錯模式後只靠聲波也能玩
 
 **驗收**：全組會議時，每個人都能在不開除錯模式的情況下飛超過 30 秒。
 
 ## M3：好玩（第 8～11 天）
 
-- [ ] 前進速度隨難度變快：`CONFIG.speed`、`difficultyAt`、`byDifficulty`
-- [ ] 飛行距離換算成公尺（`CONFIG.score.pxPerMeter`），每公尺得分 × 倍率
-- [ ] 倍率：每安靜 `multInterval` 秒加一，最高 `multMax`，一發聲就歸零
-- [ ] 吃飛蛾：`eatMothsNear` 有吃到時加分（`mothPoints` × 倍率）、`addEnergy`、`playMoth`
+- [x] 前進速度隨難度變快：`CONFIG.speed`、`difficultyAt`、`byDifficulty`
+- [x] 飛行距離換算成公尺（`CONFIG.score.pxPerMeter`），每公尺得分 × 倍率
+- [x] 倍率：每安靜 `multInterval` 秒加一，最高 `multMax`，一發聲就歸零
+- [x] 吃飛蛾：`eatMothsNear` 有吃到時加分（`mothPoints` × 倍率）、`addEnergy`、`playMoth`
 
 **驗收**：分數會隨距離增加；安靜飛行時 HUD 上的倍率會往上跳；發聲後倍率回到 ×1。
 
