@@ -73,10 +73,9 @@ export const CONFIG = {
     echoLife: 2.6         // 回聲點亮起後停留幾秒
   },
   energy: {
-    max: 100,             // 聲能上限
-    regen: 7,             // 每秒回復多少
-    pingCost: 22,         // 每次發聲消耗多少
-    lowWarning: 25        // 低於這個值時 HUD 要提醒玩家
+    max: 10,              // 聲能上限
+    regen: 1,             // 未蓄力時每秒回復多少；蓄力時每秒消耗相同數量
+    lowWarning: 2         // 低於這個值時 HUD 要提醒玩家
   },
 
   // ===== 畫面（D） =====

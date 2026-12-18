@@ -4,8 +4,8 @@
 //
 // 對其他模組的承諾：
 //   resetSonar()          清空回聲、聲能回滿
-//   ping(x, y, time)      從 (x, y) 發聲。成功回傳 true，聲能不足回傳 false
-//   updateSonar(dt, time) 每一幀呼叫：回復聲能、清掉過期的回聲
+//   updateSonar(dt, time, charging) 每一幀更新聲能與蓄力狀態
+//   releasePing(x, y, time) 放開空白鍵時發聲，蓄力越久回聲越遠
 //   addEnergy(amount)     增加聲能（吃到飛蛾時用）
 //   getEchoes()           回傳回聲點陣列，給 render.js 畫
 //   getWaves()            回傳擴散中的聲波圈陣列，給 render.js 畫
@@ -19,7 +19,7 @@
 //   expireTime  這個時間之後就消失
 //
 // 聲波圈的資料格式：
-//   { x, y, startTime }
+//   { x, y, startTime, radius }
 
 import { CONFIG } from './config.js';
 import { isSolidAt } from './world.js';
@@ -27,35 +27,67 @@ import { isSolidAt } from './world.js';
 let echoes = [];
 let waves = [];
 let energy = CONFIG.energy.max;
+let chargeDuration = 0;
 
 export function resetSonar() {
   echoes = [];
   waves = [];
   energy = CONFIG.energy.max;
+  chargeDuration = 0;
 }
 
-export function ping(x, y, time) {
-  // TODO(C, M2):
-  //   1. 聲能不到 CONFIG.energy.pingCost 就回傳 false
-  //   2. 扣掉聲能，在 waves 加一個聲波圈
-  //   3. 往 360° 平均發出 CONFIG.sonar.rays 條射線。每條射線從 (x, y) 出發，
-  //      沿著自己的角度每次往前走 CONFIG.sonar.step 像素：
-  //        碰到岩石（isSolidAt）→ 在 echoes 加一個回聲點，這條射線結束
-  //        走超過 CONFIG.sonar.radius → 什麼都沒打到，這條射線結束
-  //   4. revealTime = time + dist / CONFIG.sonar.waveSpeed
-  //      expireTime = revealTime + CONFIG.sonar.echoLife
-  //   5. 回傳 true
-  return false;
+export function releasePing(x, y, time) {
+  const radius = Math.min(
+    CONFIG.sonar.radius,
+    Math.max(CONFIG.sonar.step, CONFIG.sonar.radius * chargeDuration / CONFIG.energy.max)
+  );
+  const hasCharge = chargeDuration > 0;
+  chargeDuration = 0;
+  if (!hasCharge) return false;
+
+  waves.push({ x, y, startTime: time, radius });
+
+  for (let i = 0; i < CONFIG.sonar.rays; i++) {
+    const angle = (i / CONFIG.sonar.rays) * Math.PI * 2;
+    const dx = Math.cos(angle);
+    const dy = Math.sin(angle);
+
+    for (let dist = CONFIG.sonar.step; dist <= radius; dist += CONFIG.sonar.step) {
+      const hitX = x + dx * dist;
+      const hitY = y + dy * dist;
+      if (!isSolidAt(hitX, hitY)) continue;
+
+      const revealTime = time + dist / CONFIG.sonar.waveSpeed;
+      echoes.push({
+        x: hitX,
+        y: hitY,
+        dist,
+        revealTime,
+        expireTime: revealTime + CONFIG.sonar.echoLife
+      });
+      break;
+    }
+  }
+
+  return true;
 }
 
-export function updateSonar(dt, time) {
-  // TODO(C, M2): 每秒回復 CONFIG.energy.regen 聲能，但不能超過上限
-  // TODO(C, M2): 刪掉 expireTime 已經過了的回聲點
-  // TODO(C, M2): 刪掉已經擴散超過 radius 的聲波圈
+export function updateSonar(dt, time, charging = false) {
+  if (charging) {
+    const spent = Math.min(energy, CONFIG.energy.regen * dt);
+    energy -= spent;
+    chargeDuration += spent / CONFIG.energy.regen;
+  } else {
+    energy = Math.min(CONFIG.energy.max, energy + CONFIG.energy.regen * dt);
+  }
+  echoes = echoes.filter(echo => echo.expireTime >= time);
+  waves = waves.filter(wave =>
+    (time - wave.startTime) * CONFIG.sonar.waveSpeed <= wave.radius
+  );
 }
 
 export function addEnergy(amount) {
-  // TODO(C, M3): 增加聲能，但不能超過上限
+  energy = Math.max(0, Math.min(CONFIG.energy.max, energy + amount));
 }
 
 export function getEchoes() {
