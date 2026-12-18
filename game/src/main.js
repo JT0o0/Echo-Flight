@@ -16,6 +16,7 @@ import { initRender, render } from './render.js';
 import { initUI, showScreen, updateHUD } from './ui.js';
 import { initAudio, toggleMute, playPing, playFizzle, playMoth, playCrash } from './audio.js';
 import { loadBest, saveBest } from './storage.js';
+import { difficultyAt, byDifficulty } from './utils.js';
 
 // 整個遊戲的狀態都在這個物件裡，render.js 也是讀它來畫畫面
 const game = {
@@ -49,7 +50,14 @@ function startGame() {
   game.multiplier = 1;
   game.lastPingTime = game.time;
   updateWorld(game.cameraX);
-  // TODO(A, M2): 開場送一記免費的聲波，讓玩家看得到前方
+
+  // 開場送一記免費的聲波，讓玩家看得到前方。
+  // ping() 會扣聲能，所以成功後馬上補回來；也不更新 lastPingTime，倍率照常從開場開始累積。
+  if (ping(game.bat.x, game.bat.y, game.time)) {
+    addEnergy(CONFIG.energy.pingCost);
+    playPing();
+  }
+
   showScreen('play');
 }
 
@@ -71,9 +79,10 @@ function showResult() {
 }
 
 function updatePlay(dt) {
-  // 1. 前進：攝影機往右捲，蝙蝠固定在畫面左邊
-  // TODO(A, M3): 速度隨難度變快（提示：utils.js 的 difficultyAt 和 byDifficulty）
-  game.cameraX += game.speed * dt;
+  // 1. 前進：攝影機往右捲，蝙蝠固定在畫面左邊。飛得越遠難度越高，速度也越快
+  game.speed = byDifficulty(CONFIG.speed, difficultyAt(game.bat.x));
+  const moved = game.speed * dt;  // 這一幀往右飛了幾像素
+  game.cameraX += moved;
   game.bat.x = game.cameraX + CONFIG.bat.screenX;
   updateBat(game.bat, input, dt);
 
@@ -94,9 +103,25 @@ function updatePlay(dt) {
   updateSonar(dt, game.time);
 
   // 4. 計分
-  // TODO(A, M3): 把飛行距離換算成公尺（CONFIG.score.pxPerMeter），每公尺得分 × 倍率
-  // TODO(A, M3): 安靜越久倍率越高，每 multInterval 秒加一，最高 multMax，一發聲就歸零
-  // TODO(A, M3): eatMothsNear() 吃到飛蛾時加分、addEnergy()、playMoth()
+  //   倍率：安靜越久越高，每 multInterval 秒加一，最高 multMax。
+  //   安靜了幾秒 = 現在 - 上次發聲，發聲時 lastPingTime 會更新，倍率自然回到 ×1，不用另外計時。
+  //   要放在發聲之後算，這一幀剛發聲的話，這一幀就已經是 ×1。
+  const { pxPerMeter, multInterval, multMax, mothPoints } = CONFIG.score;
+  const quietTime = game.time - game.lastPingTime;
+  game.multiplier = Math.min(multMax, 1 + Math.floor(quietTime / multInterval));
+
+  //   距離：每公尺 1 分 × 當下的倍率。倍率會變，所以每一幀只把這一幀飛的距離加進去
+  const meters = moved / pxPerMeter;
+  game.distance += meters;
+  game.score += meters * game.multiplier;
+
+  //   飛蛾：吃到幾隻就加幾份分數和聲能
+  const eaten = eatMothsNear(game.bat.x, game.bat.y);
+  if (eaten > 0) {
+    game.score += eaten * mothPoints * game.multiplier;
+    addEnergy(eaten * CONFIG.moths.energy);
+    playMoth();
+  }
 
   // 5. 碰撞。除錯模式下按 K 也會直接死亡，方便 E 測試結算畫面
   if (batHitsWall(game.bat) || (game.debug && wasPressed('kill'))) die();
