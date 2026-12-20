@@ -23,8 +23,8 @@ export const CONFIG = {
   // ===== 核心：蝙蝠、速度、計分（A） =====
   bat: {
     screenX: 64,          // 蝙蝠固定在畫面左緣往右第幾個像素
-    width: 7,             // 碰撞方框寬
-    height: 5,            // 碰撞方框高
+    width: 13,             // 碰撞方框寬
+    height: 15,            // 碰撞方框高
     moveSpeed: 100,       // 上下移動速度（像素/秒）
     edgeMargin: 2         // 離畫面上下緣至少幾像素
   },
@@ -81,12 +81,15 @@ export const CONFIG = {
 
   // ===== 畫面（D） =====
   colors: {
-    background: '#0b0a12',
+    background: '#0a0f1f',
     debugWall: '#3a3550',
-    bat: '#ece5d3',
-    moth: '#ffc565',
-    crash: '#ff6a4d',
-    echo: ['#ff6a4d', '#ff5f8f', '#f455d6', '#b766f2', '#8473ff']  // 由近到遠
+    bat: '#0f0020',
+    eyes: '#ff4444',
+    shadow: '#3c3c3c',
+    moth: '#d7ffa9',
+    mothglow: '#819070',
+    crash: '#e46600',
+    echo: ['#ff002b', '#d7063f', '#b00b53', '#881167', '#60167b']  // 由近到遠
   }
 };
 
