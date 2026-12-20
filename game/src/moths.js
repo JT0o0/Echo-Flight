@@ -3,6 +3,7 @@
 
 import { CONFIG, SCREEN_W, SCREEN_H } from './config.js';
 import { isSolidAt } from './world.js';
+import { randRange } from './utils.js';
 
 let moths = [];
 let nextSpawnX = 240; // 第一隻飛蛾出現的水平位置（避開起飛安全區）
@@ -13,8 +14,8 @@ export function resetMoths() {
 }
 
 export function updateMoths(cameraX, time) {
-  const spacing = CONFIG.moths?.spacing ?? 180;
-  const spawnLimit = cameraX + SCREEN_W + 250;
+  const spacing = CONFIG.moths.spacing;  // [最小間距, 最大間距]
+  const spawnLimit = cameraX + SCREEN_W + CONFIG.world.generateAhead;
 
   // 1. 在畫面右邊外面生成新飛蛾
   while (nextSpawnX < spawnLimit) {
@@ -35,7 +36,7 @@ export function updateMoths(cameraX, time) {
       }
     }
     // 下一隻飛蛾的水平間距（帶一點隨機變化，比較自然）
-    nextSpawnX += spacing * (0.8 + Math.random() * 0.4);
+    nextSpawnX += randRange(spacing[0], spacing[1]);
   }
 
   // 2. 讓還沒被吃的飛蛾以 baseY 為中心上下飛舞
