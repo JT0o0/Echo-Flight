@@ -1,14 +1,14 @@
-# 盲飛 Echo Flight 像素版
+# Echo Flight 像素版
 
 一款用回聲定位飛行的洞穴小遊戲。你是一隻在漆黑洞穴裡飛行的蝙蝠，看不到牆壁，只能靠自己的叫聲和回聲找出路。
 
 此為網際網路程式設計課程的小組專題：五位組員依模組分工，用原生 JavaScript（ES Modules）和 Canvas 2D 寫成，不使用任何框架或建置工具。
 
-## 怎麼開始
+## 如何起動
 
 遊戲使用 ES Modules，瀏覽器不允許從 `file://` 載入模組，所以**不能直接雙擊 `index.html`**，要透過本機網頁伺服器開啟。
 
-1. 下載或 clone 這個 repo。
+1. 下載或 clone 此 repo。
 2. 用 VS Code 打開專案資料夾，安裝擴充功能 **Live Server**。
 3. 對 `game/index.html` 按右鍵，選 **Open with Live Server**。
 4. 按 <kbd>Enter</kbd> 開始飛行。
